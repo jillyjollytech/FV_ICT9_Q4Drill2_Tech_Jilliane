@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 2</title>
+    <style>
+   
+        body { 
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-image: url('https://i.pinimg.com/1200x/bd/8f/7d/bd8f7dcda524a2cbb8e753a55d401502.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            margin-left: 500px;
+            margin-top: 200px;
+
+        }
+
+        .container { 
+            max-width: 350px; 
+            width: 90%;
+            background-color: #ffffff;
+            border: 2px solid #bbd7ec; 
+            padding: 30px; 
+            border-radius: 15px; 
+            text-align: center;
+        }
+
+        h2 { color: #354fae; margin-top: 0; }
+
+        label { 
+            display: block; 
+            text-align: left; 
+            font-weight: bold; 
+            color: #354fae;
+            margin-bottom: 5px;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #0a205a;
+            border-radius: 8px;
+            box-sizing: border-box; 
+            outline: none;
+        }
+
+        input:focus { border-color: #6f96d1; }
+
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #6f96d1; 
+            font-weight: bold;
+            border: none; 
+            border-radius: 8px;
+            cursor: pointer; 
+        }
+
+        button:hover { background-color: #bbd7ec; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2> Heat Index Checker</h2>
+    
+    <label for="temp">Degree in (°C)</label>
+    <input type="number" id="temp" placeholder="e.g. 30">
+
+    <label for="humid">humidity in (%)</label>
+    <input type="number" id="humid" placeholder="e.g. 60">
+
+    <button onclick="checkHeatIndex()">Check</button>
+</div>
+
+<script>
+    function checkHeatIndex() {
+        var temp = parseFloat(document.getElementById('temp').value);
+        var humid = parseFloat(document.getElementById('humid').value);
+
+        if (isNaN(temp) || isNaN(humid)) {
+            alert("Please enter both values");
+            return;
+        }
+
+        var heatIndex = temp + (0.33 * humid) - 4;
+
+        var status = "";
+
+        switch (true) {
+            case (heatIndex <= 27):
+                status = "Comfortable / Cool";
+                break;
+            case (heatIndex >= 28 && heatIndex <= 32):
+                status = "Warm";
+                break;
+            case (heatIndex >= 33 && heatIndex <= 37):
+                status = "Hot (like fine shyz)";
+                break;
+            case (heatIndex >= 38 && heatIndex <= 41):
+                status = "Very Hot / Caution (Im scared for you)";
+                break;
+            case (heatIndex >= 42):
+                status = "Extreme Heat / Danger (GET OUT BRO)";
+                break;
+            default:
+                status = "Invalid input leemaw";
+        }
+
+        alert("Heat Index: " + heatIndex.toFixed(2) + "°C\nStatus: " + status);
+    }
+</script>
+
+</body>
+</html>
